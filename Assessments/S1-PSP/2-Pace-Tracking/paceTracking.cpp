@@ -1,20 +1,9 @@
-#include <iostream> 
-#include <string>
+#include <iostream>
 using namespace std;
 
-
-
 int main() {
-   double paceTime [] =  ; //initialise paceTime array
-   string dayOfWeek [6] = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday"}; //Initialise and setup days of the week array
-   
-
-
-
-
-
-
-
-    
-    return 0;
+    int paceTime[7];
+    int minutes, seconds;
+    char dot;
+    int total = 0, count = 0, fastest = 0;
 }
