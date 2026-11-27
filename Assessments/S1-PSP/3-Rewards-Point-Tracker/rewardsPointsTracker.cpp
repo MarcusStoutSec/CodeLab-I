@@ -24,3 +24,6 @@ int redeemPoints(int balance) {
     cout << "Points redeemed\n";
     return balance - points;
 }
+void displayPoints(int balance) {
+    cout << "Points balance: " << balance << endl;
+}
