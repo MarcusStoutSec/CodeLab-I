@@ -13,4 +13,11 @@ int main() {
 
         paceTime[i] = minutes * 60 + seconds;
         total += paceTime[i];
+
+        if (paceTime[i] < 450)
+            count++;
+
+        if (i == 0 || paceTime[i] < fastest)
+            fastest = paceTime[i];
+    }
 }
