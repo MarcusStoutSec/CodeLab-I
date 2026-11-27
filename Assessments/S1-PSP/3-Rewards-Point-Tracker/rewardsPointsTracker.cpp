@@ -27,3 +27,22 @@ int redeemPoints(int balance) {
 void displayPoints(int balance) {
     cout << "Points balance: " << balance << endl;
 }
+int main() {
+    int balance = 100, choice = 0;
+
+    while (choice != 4) {
+        viewMenu();
+        cin >> choice;
+
+        if (choice == 1)
+            balance = earnPoints(balance);
+
+        if (choice == 2)
+            balance = redeemPoints(balance);
+
+        if (choice == 3)
+            displayPoints(balance);
+    }
+
+    return 0;
+}
