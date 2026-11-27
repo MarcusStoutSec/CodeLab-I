@@ -6,4 +6,11 @@ int main() {
     int minutes, seconds;
     char dot;
     int total = 0, count = 0, fastest = 0;
+
+    for (int i = 0; i < 7; i++) {
+        cout << "Enter pace for day " << i + 1 << ": ";
+        cin >> minutes >> dot >> seconds;
+
+        paceTime[i] = minutes * 60 + seconds;
+        total += paceTime[i];
 }
