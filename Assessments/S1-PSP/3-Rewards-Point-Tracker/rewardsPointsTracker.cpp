@@ -1,18 +1,6 @@
-#include <iostream> 
-#include <string>
+#include <iostream>
 using namespace std;
 
-
-
-int main() {
-   
-
-
-
-
-
-
-
-    
-    return 0;
+void viewMenu() {
+    cout << "1: Earn Points\n2: Redeem Points\n3: View Points Balance\n4: Exit\n";
 }
