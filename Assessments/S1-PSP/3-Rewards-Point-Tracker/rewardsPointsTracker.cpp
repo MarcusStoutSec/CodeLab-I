@@ -11,3 +11,16 @@ int earnPoints(int balance) {
     cout << "Points earned\n";
     return balance + points;
 }
+int redeemPoints(int balance) {
+    int points;
+    cout << "Enter points: ";
+    cin >> points;
+
+    if (points > balance) {
+        cout << "Not enough points\n";
+        return balance;
+    }
+
+    cout << "Points redeemed\n";
+    return balance - points;
+}
