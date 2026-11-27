@@ -19,5 +19,14 @@ int main() {
 
         if (i == 0 || paceTime[i] < fastest)
             fastest = paceTime[i];
+    
     }
+    int average = total / 7;
+
+    cout << "Average: " << average / 60 << "m " << average % 60 << "s\n";
+    cout << "Days under 7.30: " << count << endl;
+    cout << "Fastest: " << fastest / 60 << "m " << fastest % 60 << "s\n";
+
+    return 0;
+
 }
