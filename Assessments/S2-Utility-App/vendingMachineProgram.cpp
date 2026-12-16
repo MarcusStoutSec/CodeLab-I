@@ -50,3 +50,9 @@ int calculateDiscount(int subtotal) {  //Discount Calculation so if User spends 
     return 0;  //Recieves normal amount and returns the discounted amount
 }
 
+void printItem(Product product, int quantity) {  //Function to display a purchased product
+    cout << quantity << " x " << product.name << " - ";
+    printPrice(product.price * quantity);
+    cout << endl;
+}
+
