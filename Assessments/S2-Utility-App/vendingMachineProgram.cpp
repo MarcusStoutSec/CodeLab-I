@@ -86,3 +86,25 @@ int main() {
 
     int basket[productCount] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; //Shopping Basket Array
     int choice; //Creates Variable that stores Users Choice
+
+        do { //Do While loop to repeat the menu
+        cout << "\n========================================\n";
+        cout << "              CAMPUSVEND\n";
+        cout << "========================================\n";
+
+        for (int i = 0; i < productCount; i++) { //Runs Once for Each product
+            switch (i) {
+                case 0: cout << "\nDRINKS\n"; break; //Product Categories
+                case 4: cout << "\nSNACKS\n"; break;
+                case 8: cout << "\nFOOD\n"; break;
+            }
+
+            cout << i + 1 << ". " << products[i].name << " - "; //Displays the product menu number and name
+            printPrice(products[i].price);
+            cout << " (Available: " << products[i].stock - basket[i] << ")" << endl; //Displays remaining stock
+        }
+
+        cout << "\nSpend GBP 5 or more and save 10%!\n";
+        cout << "13. View basket\n14. Checkout\n15. Cancel basket\n0. Exit\n";
+        cout << "Select an option: ";
+        choice = getNumber(0, 15); //Menu Input with validation
