@@ -2,15 +2,11 @@
 #include <string>
 using namespace std;
 
-// Innitialised Structure for each product
-
-struct Product {
+struct Product { //Innitialised structure for each product
     string name;
     int price;
     int stock;
 };
-
-
 int getNumber(int minimum, int maximum) { //Input Validation
     int number = 0;                       // Read a whole number within the allowed range. -1 means input ended.
     string rest;
@@ -31,8 +27,6 @@ int getNumber(int minimum, int maximum) { //Input Validation
         cout << "Enter a whole number from " << minimum << " to " << maximum << ": ";
     }
 }
-
-
 void printPrice(int pence) {  //Function for prices, stores it in Pence then displays in pounds
     cout << "GBP " << pence / 100 << ".";
 
@@ -42,20 +36,17 @@ void printPrice(int pence) {  //Function for prices, stores it in Pence then dis
 
     cout << pence % 100;
 }
-
 int calculateDiscount(int subtotal) {  //Discount Calculation so if User spends more than £5 they get a discount
     if (subtotal >= 500) {
         return subtotal / 10;
     }
     return 0;  //Recieves normal amount and returns the discounted amount
 }
-
 void printItem(Product product, int quantity) {  //Function to display a purchased product
     cout << quantity << " x " << product.name << " - ";
     printPrice(product.price * quantity);
     cout << endl;
 }
-
 void printTotals(int subtotal, int discount) {
     cout << "Subtotal: "; //Cost before Discounts
     printPrice(subtotal);
@@ -65,7 +56,6 @@ void printTotals(int subtotal, int discount) {
     printPrice(subtotal - discount);
     cout << endl;
 }
-
 int main() {
     const int productCount = 12; //Constant for number of products
 
