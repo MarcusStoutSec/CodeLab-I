@@ -56,3 +56,12 @@ void printItem(Product product, int quantity) {  //Function to display a purchas
     cout << endl;
 }
 
+void printTotals(int subtotal, int discount) {
+    cout << "Subtotal: "; //Cost before Discounts
+    printPrice(subtotal);
+    cout << "\nDiscount: ";
+    printPrice(discount);
+    cout << "\nTotal:    ";
+    printPrice(subtotal - discount);
+    cout << endl;
+}
