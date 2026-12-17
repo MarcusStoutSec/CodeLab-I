@@ -65,3 +65,24 @@ void printTotals(int subtotal, int discount) {
     printPrice(subtotal - discount);
     cout << endl;
 }
+
+int main() {
+    const int productCount = 12; //Constant for number of products
+
+    Product products[productCount] = { //Structure for Each itemin vending machine
+        {"Water", 80, 10},
+        {"Cola", 130, 10}, //Ten Cans of Cola in stock costing £1.30 each
+        {"Lemonade", 130, 10},
+        {"Orange Juice", 150, 10},
+        {"Crisps", 90, 10},
+        {"Chocolate", 110, 10},
+        {"Cookies", 120, 10},
+        {"Popcorn", 100, 10},
+        {"Cheese Sandwich", 240, 5},
+        {"Chicken Sandwich", 280, 5},
+        {"Protein Bar", 170, 5},
+        {"Pasta Pot", 300, 5}
+    };
+
+    int basket[productCount] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; //Shopping Basket Array
+    int choice; //Creates Variable that stores Users Choice
