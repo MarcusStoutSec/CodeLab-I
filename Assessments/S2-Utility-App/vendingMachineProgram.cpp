@@ -108,3 +108,29 @@ int main() {
         cout << "13. View basket\n14. Checkout\n15. Cancel basket\n0. Exit\n";
         cout << "Select an option: ";
         choice = getNumber(0, 15); //Menu Input with validation
+
+                if (choice == -1) { //Detects when input ends
+            return 0;
+        } else if (choice >= 1 && choice <= productCount) { //Checks what product was selected
+            int index = choice - 1;
+            int available = products[index].stock - basket[index]; //Checks avalibility
+
+            if (available == 0) {
+                cout << "No more of this product available.\n";
+            } else {
+                cout << "Quantity (0 to go back): ";
+                int quantity = getNumber(0, available); //Requests quantity between zero and remaining stock
+
+                if (quantity == -1) {
+                    return 0;
+                }
+
+                if (quantity > 0) {
+                    basket[index] += quantity; //Adds Selected quantity to the basket
+                    cout << "Added to basket.\n";
+
+                    if (index < 4 && basket[4] == 0 && products[4].stock > 0) { //Reccommends products to User 
+                        cout << "Why not add some crisps? (Option 5)\n";
+                    }
+                }
+            }
