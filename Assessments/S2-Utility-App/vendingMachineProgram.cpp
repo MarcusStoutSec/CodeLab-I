@@ -134,3 +134,20 @@ int main() {
                     }
                 }
             }
+        } else if (choice == 13 || choice == 14) { //Combinees similar menu items
+            int subtotal = 0; //Initialises subtotal variable
+            cout << "\nYOUR BASKET\n";
+
+            for (int i = 0; i < productCount; i++) { //Finding Selected Products by checking every position in array
+                if (basket[i] > 0) {
+                    printItem(products[i], basket[i]); //Calculates Subtotal
+                    subtotal += products[i].price * basket[i];
+                }
+            }
+
+            if (subtotal == 0) { //Checks for Empty Basket
+                cout << "Your basket is empty.\n";
+            } else {
+                int discount = calculateDiscount(subtotal);
+                int total = subtotal - discount;
+                printTotals(subtotal, discount);            
