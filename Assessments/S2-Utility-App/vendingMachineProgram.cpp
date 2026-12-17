@@ -190,3 +190,8 @@ int main() {
             }
             cout << "Basket cancelled.\n";
         }
+    } while (choice != 0); //Repeats menu until user exits
+
+    cout << "Thank you for visiting CampusVend!\n";
+    return 0;
+}
