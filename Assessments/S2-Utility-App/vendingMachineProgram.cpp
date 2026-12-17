@@ -151,3 +151,42 @@ int main() {
                 int discount = calculateDiscount(subtotal);
                 int total = subtotal - discount;
                 printTotals(subtotal, discount);            
+                if (choice == 14) { //Checks if Checkout was selected
+                    cout << "Enter payment in pence (0 to cancel): ";
+                    int payment = getNumber(0, 100000); //Requests amoutn of money the customer wishes to pay in pence
+
+                    while (payment > 0 && payment < total) { //Continues requesting payment while the customer has a positive amount less than re
+                        cout << "Not enough money. Enter a new full amount or 0: ";
+                        payment = getNumber(0, 100000);
+                    }
+
+                    if (payment == -1) {
+                        return 0;
+                    } else if (payment == 0) { //Cancels payment 
+                        cout << "Payment cancelled. Basket kept.\n";
+                    } else {
+                        cout << "\n========== RECEIPT ==========\n"; //Distinguishes from main menu
+
+                        for (int i = 0; i < productCount; i++) { //Checks each product and processes those that were purchased
+                            if (basket[i] > 0) {
+                                printItem(products[i], basket[i]);
+                                products[i].stock -= basket[i]; //Reduces Stock by the amount purchased
+                                basket[i] = 0; //clears basket 
+                            }
+                        }
+
+                        printTotals(subtotal, discount);
+                        cout << "Paid:     ";
+                        printPrice(payment);
+                        cout << "\nChange:   ";
+                        printPrice(payment - total);
+                        cout << "\nItems dispensed. Thank you!\n";
+                    }
+                }
+            }
+        } else if (choice == 15) { //cancels basket
+            for (int i = 0; i < productCount; i++) {
+                basket[i] = 0;
+            }
+            cout << "Basket cancelled.\n";
+        }
